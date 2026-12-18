@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Drawn by tools\NewAppIcon.cs; also the window icon and the installer's (tools/Publish.cs, vpk pack) -->
+    <ApplicationIcon>Assets\vibeclone.ico</ApplicationIcon>
+    <!-- Development version: tools/Publish.cs sets the real one (-p:Version=…), the same as the Velopack package's -->
+    <Version>0.0.0-dev</Version>
+    <!-- Language of Localization/Strings.resx -->
+    <NeutralLanguage>en</NeutralLanguage>
+    <!-- The Strings class below must exist before the compilation -->
+    <CoreCompileDependsOn>PrepareResources;$(CoreCompileDependsOn)</CoreCompileDependsOn>
+  </PropertyGroup>
+
+  <!-- Texts of the user interface: each entry of Strings.resx becomes a property of the generated class Strings -->
+  <ItemGroup>
+    <EmbeddedResource Update="Localization\Strings.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>VibeClone.Localization</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.g.cs</StronglyTypedFileName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <!-- GitHub or Forgejo repository, or folder, holding the updates (tools/Publish.cs: -p:UpdateAddress=…), read by UpdateSource -->
+  <ItemGroup Condition="'$(UpdateAddress)' != ''">
+    <AssemblyMetadata Include="UpdateAddress" Value="$(UpdateAddress)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <!-- Licenses shipped with the application, next to it (outside the single file); the tools of tools/ place them -->
+  <ItemGroup>
+    <None Include="..\..\LICENSE;..\..\THIRD-PARTY-NOTICES.txt" Link="%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent2" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="System.Reactive" Version="7.0.0" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VibeClone.Rclone.Cli\VibeClone.Rclone.Cli.csproj" />
+    <ProjectReference Include="..\VibeClone.Rclone.Mock\VibeClone.Rclone.Mock.csproj" />
+    <ProjectReference Include="..\VibeClone.Rclone\VibeClone.Rclone.csproj" />
+  </ItemGroup>
+</Project>

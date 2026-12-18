@@ -1,0 +1,9 @@
+{
+    // Debug toolbar (Continue, Step, Restart, Stop) in the title bar
+    "debug.toolBarLocation": "commandCenter",
+    "window.commandCenter": true,
+    "window.titleBarStyle": "custom",
+
+    // Shows the active launch configuration in the status bar (click to start it)
+    "debug.showInStatusBar": "always"
+}

@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VibeClone.Rclone.Cli/VibeClone.Rclone.Cli.csproj" />
+    <Project Path="src/VibeClone.Rclone.Mock/VibeClone.Rclone.Mock.csproj" />
+    <Project Path="src/VibeClone.Rclone/VibeClone.Rclone.csproj" />
+    <Project Path="src/VibeClone/VibeClone.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VibeClone.Rclone.Cli.Tests/VibeClone.Rclone.Cli.Tests.csproj" />
+    <Project Path="tests/VibeClone.Rclone.Mock.Tests/VibeClone.Rclone.Mock.Tests.csproj" />
+    <Project Path="tests/VibeClone.Rclone.Tests/VibeClone.Rclone.Tests.csproj" />
+    <Project Path="tests/VibeClone.Tests/VibeClone.Tests.csproj" />
+  </Folder>
+</Solution>

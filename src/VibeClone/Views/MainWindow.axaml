@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:chrome="using:Avalonia.Controls.Chrome"
+        xmlns:main="using:VibeClone.Views.Main"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="760"
+        x:Class="VibeClone.Views.MainWindow"
+        Icon="/Assets/vibeclone.ico"
+        Title="VibeClone"
+        Width="1200" Height="760" MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        TransparencyLevelHint="Mica, AcrylicBlur, None"
+        Background="Transparent"
+        ExtendClientAreaToDecorationsHint="True"
+        chrome:WindowDrawnDecorations.TitleBarDecorations="MinimizeButton, MaximizeButton, CloseButton">
+
+    <Window.Resources>
+        <!-- The title bar drawn by the Fluent2 theme has an opaque background: make it transparent
+             so the content (MainView) and Mica show underneath. -->
+        <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="Transparent" />
+    </Window.Resources>
+
+    <!-- Shell: only the window, the content lives in MainView.
+         The content extends into the title bar: the views' headers are used to drag the window. -->
+    <main:MainView x:Name="ctlMain" />
+</Window>

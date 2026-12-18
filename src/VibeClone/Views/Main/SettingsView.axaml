@@ -1,0 +1,93 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:chrome="using:Avalonia.Controls.Chrome"
+             xmlns:l="using:VibeClone.Localization"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="760"
+             x:Class="VibeClone.Views.Main.SettingsView">
+
+    <!-- Application settings, shown in the right panel instead of the job details.
+         Each field is saved as soon as it changes (SettingsChanged). -->
+    <Grid RowDefinitions="Auto,*" Margin="24,16,24,16">
+
+        <!-- Header: sits in the window's title bar and is used to drag it -->
+        <!-- The right margin (SetCaptionInset) keeps it clear of the window's system buttons -->
+        <StackPanel x:Name="pnlHeader" Grid.Row="0" Spacing="2" Margin="0,0,0,16" Background="Transparent"
+                    chrome:WindowDecorationProperties.ElementRole="TitleBar">
+            <!-- As tall as the job name TextBox in JobDetailView, so the subtitles line up -->
+            <TextBlock Text="{x:Static l:Strings.Settings_Title}" FontSize="22" FontWeight="SemiBold"
+                       MinHeight="{DynamicResource TextControlThemeMinHeight}" />
+            <TextBlock Classes="hint" Text="{x:Static l:Strings.Settings_SavedAutomatically}" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="10" Margin="0,0,8,8" MaxWidth="760" HorizontalAlignment="Left">
+
+                <Border Classes="card compact">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{x:Static l:Strings.Settings_Language}" FontWeight="SemiBold" />
+                        <!-- Filled in the constructor (UiLanguage.All) -->
+                        <ComboBox x:Name="cboLanguage" MinWidth="260" SelectionChanged="cboLanguage_SelectionChanged" />
+                        <TextBlock Classes="hint" Text="{x:Static l:Strings.Settings_LanguageHint}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="card compact">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{x:Static l:Strings.Settings_RcloneProgram}" FontWeight="SemiBold" />
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                            <TextBox x:Name="txtRclonePath"
+                                     PlaceholderText="{x:Static l:Strings.Settings_RclonePathAutomatic}"
+                                     LostFocus="txtRclonePath_LostFocus" />
+                            <Button x:Name="btnBrowseRclone" Grid.Column="1" Content="📁" ToolTip.Tip="{x:Static l:Strings.Common_Browse}"
+                                    Click="btnBrowseRclone_Click" />
+                            <Button x:Name="btnTestRclone" Grid.Column="2" Content="{x:Static l:Strings.Settings_TestRclone}"
+                                    Click="btnTestRclone_Click" LostFocus="btnTestRclone_LostFocus" />
+                        </Grid>
+                        <SelectableTextBlock x:Name="lblRcloneStatus" FontSize="12" TextWrapping="Wrap" />
+                        <Border x:Name="pnlMockNote" Classes="note" IsVisible="False" HorizontalAlignment="Left">
+                            <TextBlock x:Name="lblMockNote" />
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="card compact">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{x:Static l:Strings.Settings_LogsFolder}" FontWeight="SemiBold" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                            <TextBox x:Name="txtLogsFolder" LostFocus="txtLogsFolder_LostFocus" />
+                            <Button x:Name="btnBrowseLogs" Grid.Column="1" Content="📁" ToolTip.Tip="{x:Static l:Strings.Common_Browse}"
+                                    Click="btnBrowseLogs_Click" />
+                        </Grid>
+                        <TextBlock Classes="hint" Text="{x:Static l:Strings.Settings_LogsFolderHint}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
+                            <TextBlock Text="{x:Static l:Strings.Settings_LogsToKeepBefore}" VerticalAlignment="Center" />
+                            <NumericUpDown x:Name="numLogsToKeep" Width="130" Minimum="0" Maximum="100000" Increment="10"
+                                           FormatString="0" ParsingNumberStyle="Integer"
+                                           ValueChanged="numLogsToKeep_ValueChanged" />
+                            <TextBlock Text="{x:Static l:Strings.Settings_LogsToKeepAfter}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Classes="hint" Text="{x:Static l:Strings.Settings_LogsToKeepHint}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="card compact">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{x:Static l:Strings.Settings_Updates}" FontWeight="SemiBold" />
+                        <TextBlock x:Name="lblVersion" Classes="hint" />
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Button x:Name="btnCheckUpdates" Content="{x:Static l:Strings.Settings_CheckUpdates}"
+                                    Click="btnCheckUpdates_Click" />
+                            <Button x:Name="btnInstallUpdate" Classes="accent" Content="{x:Static l:Strings.Settings_InstallUpdate}"
+                                    IsVisible="False" Click="btnInstallUpdate_Click" />
+                        </StackPanel>
+                        <CheckBox x:Name="chkCheckUpdatesAtStartup" Content="{x:Static l:Strings.Settings_CheckUpdatesAtStartup}"
+                                  IsChecked="True" IsCheckedChanged="chkCheckUpdatesAtStartup_IsCheckedChanged" />
+                        <SelectableTextBlock x:Name="lblUpdateStatus" FontSize="12" TextWrapping="Wrap" IsVisible="False" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

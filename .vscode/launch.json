@@ -1,0 +1,31 @@
+{
+    "version": "0.2.0",
+    // The environment variables of each configuration come from its profile in
+    // src/VibeClone/Properties/launchSettings.json (also used by dotnet run --launch-profile).
+    "configurations": [
+        {
+            "name": "VibeClone",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/src/VibeClone/bin/Debug/net10.0/VibeClone.dll",
+            "cwd": "${workspaceFolder}/src/VibeClone",
+            "console": "internalConsole",
+            "stopAtEntry": false,
+            "launchSettingsFilePath": "${workspaceFolder}/src/VibeClone/Properties/launchSettings.json",
+            "launchSettingsProfile": "VibeClone"
+        },
+        {
+            "name": "VibeClone (real rclone)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/src/VibeClone/bin/Debug/net10.0/VibeClone.dll",
+            "cwd": "${workspaceFolder}/src/VibeClone",
+            "console": "internalConsole",
+            "stopAtEntry": false,
+            "launchSettingsFilePath": "${workspaceFolder}/src/VibeClone/Properties/launchSettings.json",
+            "launchSettingsProfile": "VibeClone (real rclone)"
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VibeClone.App"
+             Name="VibeClone"
+             RequestedThemeVariant="Default">
+             <!-- "Default" follows the system theme. "Dark" or "Light" are also possible. -->
+
+    <Application.Styles>
+        <Fluent2Theme />
+
+        <!-- Styles shared by all views -->
+        <Style Selector="TextBlock.section">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,8,0,0" />
+        </Style>
+        <Style Selector="TextBlock.hint">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Opacity" Value="0.65" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="#14808080" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
+        </Style>
+        <Style Selector="Border.card.compact">
+            <Setter Property="Padding" Value="12" />
+        </Style>
+        <!-- Note to catch the eye (simulated rclone, doubtful exclusion): amber, readable in light and dark -->
+        <Style Selector="Border.note">
+            <Setter Property="Background" Value="#26E0A100" />
+            <Setter Property="BorderBrush" Value="#E0A100" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="8,4" />
+        </Style>
+        <Style Selector="Border.note > TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </Application.Styles>
+</Application>

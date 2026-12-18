@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:chrome="using:Avalonia.Controls.Chrome"
+             xmlns:local="using:VibeClone.Views.Main.JobDetail"
+             xmlns:compare="using:VibeClone.Views.Main.JobDetail.Compare"
+             xmlns:l="using:VibeClone.Localization"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="760"
+             x:Class="VibeClone.Views.Main.JobDetail.JobDetailView">
+
+    <!-- Details of the selected job -->
+    <Grid RowDefinitions="Auto,*,Auto" Margin="24,16,24,16">
+
+        <!-- Header: sits in the window's title bar and is used to drag it
+             (except the name, which stays editable) -->
+        <!-- The right margin (SetCaptionInset) keeps the name clear of the window's system buttons -->
+        <Grid x:Name="grdHeader" Grid.Row="0" Margin="0,0,0,8" Background="Transparent"
+              chrome:WindowDecorationProperties.ElementRole="TitleBar">
+            <StackPanel Spacing="2">
+                <TextBox x:Name="txtJobName" FontSize="22" FontWeight="SemiBold" Background="Transparent"
+                         BorderThickness="0" Padding="0" LostFocus="txtJobName_LostFocus"
+                         HorizontalAlignment="Left" MinWidth="200"
+                         chrome:WindowDecorationProperties.ElementRole="User" />
+                <TextBlock x:Name="lblJobInfo" Classes="hint" />
+            </StackPanel>
+        </Grid>
+
+        <TabControl x:Name="tabDetail" Grid.Row="1">
+
+            <!-- Configuration: paths, mode, options and filters -->
+            <TabItem Header="{x:Static l:Strings.Job_TabConfiguration}">
+                <local:JobConfigView x:Name="ctlConfig" />
+            </TabItem>
+
+            <!-- Preview (dry-run): source / destination comparison -->
+            <TabItem x:Name="tabPreview" Header="{x:Static l:Strings.Job_TabPreview}">
+                <compare:CompareView x:Name="ctlCompare" />
+            </TabItem>
+
+            <!-- Runs: history on top, log of the current / last run below -->
+            <TabItem x:Name="tabRuns" Header="{x:Static l:Strings.Job_TabRuns}">
+                <local:JobRunsView x:Name="ctlRuns" />
+            </TabItem>
+        </TabControl>
+
+        <!-- Actions, on the tab strip line, right-aligned (drawn over the TabControl, whose tabs stay on the left) -->
+        <StackPanel x:Name="pnlActions" Grid.Row="1" Orientation="Horizontal" Spacing="8"
+                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,2,8,0">
+            <Button x:Name="btnPreview" Content="{x:Static l:Strings.Job_Preview}" Click="btnPreview_Click"
+                    ToolTip.Tip="{x:Static l:Strings.Job_PreviewTip}" />
+            <!-- Both labels share one cell, the hidden one only made transparent: the button is as wide as the longer one,
+                 so switching between "Lancer" and "Reprendre" does not move the buttons on its left -->
+            <Button x:Name="btnRun" Classes="accent" Click="btnRun_Click">
+                <Grid>
+                    <TextBlock x:Name="lblRun" Text="{x:Static l:Strings.Job_Run}" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="lblResume" Text="{x:Static l:Strings.Job_Resume}" HorizontalAlignment="Center" Opacity="0" />
+                </Grid>
+            </Button>
+            <Button x:Name="btnStop" Content="{x:Static l:Strings.Job_Stop}" IsVisible="False" Click="btnStop_Click" />
+            <Button x:Name="btnMore" Content="⋯">
+                <Button.Flyout>
+                    <MenuFlyout Placement="BottomEdgeAlignedRight">
+                        <MenuItem x:Name="mnuDuplicate" Header="{x:Static l:Strings.Job_Duplicate}" Click="mnuDuplicate_Click" />
+                        <Separator />
+                        <MenuItem x:Name="mnuDelete" Header="{x:Static l:Strings.Job_Delete}" Click="mnuDelete_Click" />
+                    </MenuFlyout>
+                </Button.Flyout>
+            </Button>
+        </StackPanel>
+
+        <!-- Progress of the selected job -->
+        <Border x:Name="pnlProgress" Grid.Row="2" Classes="card" Margin="0,12,0,0" IsVisible="False">
+            <StackPanel Spacing="6">
+                <Grid ColumnDefinitions="*,Auto">
+                    <!-- Long paths: cut with an ellipsis, clear of the percentage (full title in the tooltip) -->
+                    <TextBlock x:Name="lblProgressTitle" FontWeight="SemiBold"
+                               TextTrimming="CharacterEllipsis" Margin="0,0,12,0" />
+                    <TextBlock x:Name="lblProgressPercent" Grid.Column="1" FontWeight="SemiBold" />
+                </Grid>
+                <ProgressBar x:Name="prgJob" Minimum="0" Maximum="100" Height="6" />
+                <TextBlock x:Name="lblProgressStats" Classes="hint" Text="" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

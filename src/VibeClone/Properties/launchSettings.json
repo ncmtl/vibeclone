@@ -1,0 +1,17 @@
+{
+  "profiles": {
+    "VibeClone": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "VIBECLONE_DATA_DIR": "%APPDATA%\\VibeClone-Dev",
+        "VIBECLONE_RCLONE": "mock"
+      }
+    },
+    "VibeClone (real rclone)": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "VIBECLONE_DATA_DIR": "%APPDATA%\\VibeClone-Dev"
+      }
+    }
+  }
+}

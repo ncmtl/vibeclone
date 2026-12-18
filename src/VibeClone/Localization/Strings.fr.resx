@@ -1,0 +1,1095 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Paramètres</value>
+  </data>
+  <data name="Settings_SavedAutomatically" xml:space="preserve">
+    <value>Enregistrés automatiquement</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="Settings_LanguageAutomatic" xml:space="preserve">
+    <value>Automatique (langue du système)</value>
+  </data>
+  <data name="Settings_LanguageHint" xml:space="preserve">
+    <value>Appliquée au prochain lancement de VibeClone.</value>
+  </data>
+  <data name="Settings_RcloneProgram" xml:space="preserve">
+    <value>Programme rclone</value>
+  </data>
+  <data name="Settings_RclonePathAutomatic" xml:space="preserve">
+    <value>Automatique (PATH)</value>
+  </data>
+  <data name="Settings_TestRclone" xml:space="preserve">
+    <value>Tester</value>
+  </data>
+  <data name="Settings_ChooseRclone" xml:space="preserve">
+    <value>Choisir le programme rclone</value>
+  </data>
+  <data name="Settings_LogsFolder" xml:space="preserve">
+    <value>Dossier des journaux</value>
+  </data>
+  <data name="Settings_LogsFolderHint" xml:space="preserve">
+    <value>Un fichier de journal par exécution. Laisser vide pour le dossier par défaut.</value>
+  </data>
+  <data name="Settings_ChooseLogsFolder" xml:space="preserve">
+    <value>Choisir le dossier des journaux</value>
+  </data>
+  <data name="Settings_LogsToKeepBefore" xml:space="preserve">
+    <value>Garder les</value>
+  </data>
+  <data name="Settings_LogsToKeepAfter" xml:space="preserve">
+    <value>derniers journaux de chaque job</value>
+  </data>
+  <data name="Settings_LogsToKeepHint" xml:space="preserve">
+    <value>Les plus anciens sont supprimés à la fin de chaque exécution. 0 : tout garder.</value>
+  </data>
+  <data name="Settings_Updates" xml:space="preserve">
+    <value>Mises à jour</value>
+  </data>
+  <data name="Settings_CheckUpdates" xml:space="preserve">
+    <value>Rechercher une mise à jour</value>
+  </data>
+  <data name="Settings_InstallUpdate" xml:space="preserve">
+    <value>Installer et redémarrer</value>
+  </data>
+  <data name="Settings_CheckUpdatesAtStartup" xml:space="preserve">
+    <value>Rechercher une mise à jour au lancement</value>
+  </data>
+  <data name="Updates_InstalledVersion" xml:space="preserve">
+    <value>Version installée : {0}</value>
+  </data>
+  <data name="Updates_SidebarAvailable" xml:space="preserve">
+    <value>⬆  Mise à jour {0} disponible</value>
+  </data>
+  <data name="Updates_SidebarAvailableTip" xml:space="preserve">
+    <value>Installer la version {0} et redémarrer VibeClone</value>
+  </data>
+  <data name="Updates_SidebarDownloading" xml:space="preserve">
+    <value>⬇  Téléchargement de {0}… {1} %</value>
+  </data>
+  <data name="Updates_SidebarDownloadingTip" xml:space="preserve">
+    <value>Téléchargement de la version {0} de VibeClone. Cliquer pour suivre le téléchargement dans les paramètres.</value>
+  </data>
+  <data name="Updates_SidebarReady" xml:space="preserve">
+    <value>⬆  Redémarrer pour installer {0}</value>
+  </data>
+  <data name="Updates_SidebarReadyTip" xml:space="preserve">
+    <value>La version {0} sera installée à la fermeture de VibeClone. Cliquer pour l'installer maintenant et redémarrer.</value>
+  </data>
+  <data name="Updates_Checking" xml:space="preserve">
+    <value>Recherche d'une nouvelle version…</value>
+  </data>
+  <data name="Updates_NotInstalled" xml:space="preserve">
+    <value>Les mises à jour ne sont disponibles que pour VibeClone installé avec son programme d'installation.</value>
+  </data>
+  <data name="Updates_NoSource" xml:space="preserve">
+    <value>Cette version de VibeClone n'indique pas où trouver les mises à jour.</value>
+  </data>
+  <data name="Updates_UpToDate" xml:space="preserve">
+    <value>VibeClone est à jour.</value>
+  </data>
+  <data name="Updates_Available" xml:space="preserve">
+    <value>La version {0} est disponible.</value>
+  </data>
+  <data name="Updates_CheckFailed" xml:space="preserve">
+    <value>Impossible de rechercher les mises à jour : {0}</value>
+  </data>
+  <data name="Updates_Downloading" xml:space="preserve">
+    <value>Téléchargement de la version {0}… {1} %</value>
+  </data>
+  <data name="Updates_Ready" xml:space="preserve">
+    <value>La version {0} est téléchargée : elle sera installée à la fermeture de VibeClone.</value>
+  </data>
+  <data name="Updates_DownloadFailed" xml:space="preserve">
+    <value>Impossible de télécharger la version {0} : {1}</value>
+  </data>
+  <data name="Updates_Installing" xml:space="preserve">
+    <value>Installation de la version {0} : VibeClone va redémarrer…</value>
+  </data>
+  <data name="Updates_InstallFailed" xml:space="preserve">
+    <value>Impossible d'installer la version {0} : {1}</value>
+  </data>
+  <data name="Updates_RunsInProgressHeading" xml:space="preserve">
+    <value>Exécution en cours</value>
+  </data>
+  <data name="Updates_RunsInProgress" xml:space="preserve">
+    <value>VibeClone doit redémarrer pour installer la mise à jour.
+
+Attendez la fin des exécutions en cours, ou arrêtez-les, puis relancez l'installation.</value>
+  </data>
+  <data name="Rclone_SummaryChecking" xml:space="preserve">
+    <value>rclone · vérification…</value>
+  </data>
+  <data name="Rclone_SummaryReady" xml:space="preserve">
+    <value>rclone {0} · prêt</value>
+  </data>
+  <data name="Rclone_SummaryTooOld" xml:space="preserve">
+    <value>rclone {0} · trop ancien</value>
+  </data>
+  <data name="Rclone_NotFoundHeading" xml:space="preserve">
+    <value>rclone introuvable</value>
+  </data>
+  <data name="Rclone_TooOldHeading" xml:space="preserve">
+    <value>rclone trop ancien</value>
+  </data>
+  <data name="Rclone_UnusableHeading" xml:space="preserve">
+    <value>rclone inutilisable</value>
+  </data>
+  <data name="Rclone_ConfiguredNotFound" xml:space="preserve">
+    <value>Le fichier rclone indiqué dans les paramètres n'existe pas :
+{0}
+
+Corrigez le chemin dans les paramètres, ou videz-le pour rechercher rclone automatiquement.</value>
+  </data>
+  <data name="Rclone_NotFound" xml:space="preserve">
+    <value>VibeClone utilise rclone pour copier les fichiers, mais rclone est introuvable dans le PATH.
+
+Installez rclone ({0}, ou « winget install Rclone.Rclone ») puis relancez VibeClone, ou indiquez son emplacement dans les paramètres.</value>
+  </data>
+  <data name="Rclone_TooOld" xml:space="preserve">
+    <value>VibeClone nécessite rclone {0} ou plus récent ; la version trouvée est {1} :
+{2}
+
+Mettez rclone à jour (« rclone selfupdate » ou {3}).</value>
+  </data>
+  <data name="Rclone_Unusable" xml:space="preserve">
+    <value>Impossible d'obtenir la version de rclone :
+{0}
+
+{1}</value>
+  </data>
+  <data name="Rclone_FailureStart" xml:space="preserve">
+    <value>Le programme n'a pas pu être lancé : {0}</value>
+  </data>
+  <data name="Rclone_FailureTimeout" xml:space="preserve">
+    <value>rclone n'a pas répondu à temps.</value>
+  </data>
+  <data name="Rclone_FailureExitCode" xml:space="preserve">
+    <value>rclone s'est terminé avec le code d'erreur {0}.</value>
+  </data>
+  <data name="Rclone_FailureNoAnswer" xml:space="preserve">
+    <value>Ce programme ne semble pas être rclone (aucune réponse).</value>
+  </data>
+  <data name="Rclone_FailureUnrecognized" xml:space="preserve">
+    <value>Ce programme ne semble pas être rclone. Réponse reçue : « {0} »</value>
+  </data>
+  <data name="Rclone_FailureUnknown" xml:space="preserve">
+    <value>Erreur inconnue.</value>
+  </data>
+  <data name="Rclone_MockNote" xml:space="preserve">
+    <value>Simulation : rclone n'est pas utilisé</value>
+  </data>
+  <data name="Rclone_MockTip" xml:space="preserve">
+    <value>VibeClone a été lancé avec VIBECLONE_RCLONE=mock : l'aperçu et les exécutions utilisent des données fictives, aucun fichier n'est lu ni copié.</value>
+  </data>
+  <data name="Rclone_SettingsMockNote" xml:space="preserve">
+    <value>Simulation active (VIBECLONE_RCLONE=mock) : ce chemin n'est pas utilisé, rclone est simulé.</value>
+  </data>
+  <data name="Rclone_PreviewUnavailableHeading" xml:space="preserve">
+    <value>Aperçu pas encore disponible</value>
+  </data>
+  <data name="Rclone_PreviewUnavailable" xml:space="preserve">
+    <value>La comparaison avec rclone n'est pas encore branchée.
+
+Pour essayer l'écran avec des données fictives, lancez VibeClone avec la variable d'environnement VIBECLONE_RCLONE=mock.</value>
+  </data>
+  <data name="Rclone_PreviewFailedHeading" xml:space="preserve">
+    <value>Aperçu impossible</value>
+  </data>
+  <data name="Rclone_RunUnavailableHeading" xml:space="preserve">
+    <value>Exécution pas encore disponible</value>
+  </data>
+  <data name="Rclone_RunUnavailable" xml:space="preserve">
+    <value>L'exécution des jobs avec rclone n'est pas encore branchée.
+
+Pour essayer l'écran avec une exécution simulée, lancez VibeClone avec la variable d'environnement VIBECLONE_RCLONE=mock.</value>
+  </data>
+  <data name="Rclone_StatusChecking" xml:space="preserve">
+    <value>Vérification de rclone…</value>
+  </data>
+  <data name="Rclone_StatusReady" xml:space="preserve">
+    <value>✓ rclone {0}</value>
+  </data>
+  <data name="Rclone_StatusFoundAutomatically" xml:space="preserve">
+    <value>✓ rclone {0} trouvé automatiquement :
+{1}</value>
+  </data>
+  <data name="Rclone_StatusFileMissing" xml:space="preserve">
+    <value>✕ Ce fichier n'existe pas.</value>
+  </data>
+  <data name="Rclone_StatusNotFound" xml:space="preserve">
+    <value>✕ rclone est introuvable dans le PATH.</value>
+  </data>
+  <data name="Rclone_StatusTooOld" xml:space="preserve">
+    <value>✕ rclone {0} est trop ancien : {1} ou plus récent est nécessaire.
+{2}</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Parcourir</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Common_Percent" xml:space="preserve">
+    <value>{0:0} %</value>
+  </data>
+  <data name="Common_Quoted" xml:space="preserve">
+    <value>« {0} »</value>
+  </data>
+  <data name="Window_QuitWithoutSaving" xml:space="preserve">
+    <value>Quitter sans enregistrer</value>
+  </data>
+  <data name="Window_OpenSettings" xml:space="preserve">
+    <value>Ouvrir les paramètres</value>
+  </data>
+  <data name="Window_Later" xml:space="preserve">
+    <value>Plus tard</value>
+  </data>
+  <data name="NoJob_Heading" xml:space="preserve">
+    <value>Aucun job sélectionné</value>
+  </data>
+  <data name="NoJob_Text" xml:space="preserve">
+    <value>Sélectionnez un job dans la liste, ou créez-en un nouveau.</value>
+  </data>
+  <data name="NoJob_Create" xml:space="preserve">
+    <value>+  Créer un job</value>
+  </data>
+  <data name="List_New" xml:space="preserve">
+    <value>+ Nouveau</value>
+  </data>
+  <data name="List_Search" xml:space="preserve">
+    <value>Rechercher un job…</value>
+  </data>
+  <data name="List_RunAll" xml:space="preserve">
+    <value>▶  Lancer tous les jobs</value>
+  </data>
+  <data name="List_Settings" xml:space="preserve">
+    <value>⚙  Paramètres</value>
+  </data>
+  <data name="List_MoveUp" xml:space="preserve">
+    <value>Monter</value>
+  </data>
+  <data name="List_MoveDown" xml:space="preserve">
+    <value>Descendre</value>
+  </data>
+  <data name="List_MoveTop" xml:space="preserve">
+    <value>Placer en premier</value>
+  </data>
+  <data name="List_MoveBottom" xml:space="preserve">
+    <value>Placer en dernier</value>
+  </data>
+  <data name="List_JobsOne" xml:space="preserve">
+    <value>{0} job</value>
+  </data>
+  <data name="List_JobsMany" xml:space="preserve">
+    <value>{0} jobs</value>
+  </data>
+  <data name="List_JobsRunning" xml:space="preserve">
+    <value>{0} · {1} en cours</value>
+  </data>
+  <data name="Job_NewName" xml:space="preserve">
+    <value>Nouveau job</value>
+  </data>
+  <data name="Job_CopyName" xml:space="preserve">
+    <value>{0} (copie)</value>
+  </data>
+  <data name="Job_NoName" xml:space="preserve">
+    <value>Sans nom</value>
+  </data>
+  <data name="Job_NoPath" xml:space="preserve">
+    <value>Aucun chemin</value>
+  </data>
+  <data name="Job_TabConfiguration" xml:space="preserve">
+    <value>Configuration</value>
+  </data>
+  <data name="Job_TabPreview" xml:space="preserve">
+    <value>Aperçu</value>
+  </data>
+  <data name="Job_TabRuns" xml:space="preserve">
+    <value>Exécutions</value>
+  </data>
+  <data name="Job_Preview" xml:space="preserve">
+    <value>Prévisualiser</value>
+  </data>
+  <data name="Job_PreviewTip" xml:space="preserve">
+    <value>Compare la source et la destination, sans rien modifier</value>
+  </data>
+  <data name="Job_Run" xml:space="preserve">
+    <value>▶  Lancer</value>
+  </data>
+  <data name="Job_Resume" xml:space="preserve">
+    <value>▶  Reprendre</value>
+  </data>
+  <data name="Job_ResumeTip" xml:space="preserve">
+    <value>Continue avec les fichiers de l'aperçu pas encore traités</value>
+  </data>
+  <data name="Job_Stop" xml:space="preserve">
+    <value>■  Arrêter</value>
+  </data>
+  <data name="Job_Duplicate" xml:space="preserve">
+    <value>Dupliquer</value>
+  </data>
+  <data name="Job_Delete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="Mode_Copy" xml:space="preserve">
+    <value>Copie</value>
+  </data>
+  <data name="Mode_Mirror" xml:space="preserve">
+    <value>Miroir</value>
+  </data>
+  <data name="Mode_TwoWay" xml:space="preserve">
+    <value>Bidirectionnel</value>
+  </data>
+  <data name="Mode_CopyDescription" xml:space="preserve">
+    <value>Ajoute et met à jour les fichiers, ne supprime jamais rien côté destination (rclone copy).</value>
+  </data>
+  <data name="Mode_MirrorDescription" xml:space="preserve">
+    <value>La destination devient identique à la source, les fichiers en trop sont supprimés (rclone sync).</value>
+  </data>
+  <data name="Mode_TwoWayDescription" xml:space="preserve">
+    <value>Les changements des deux côtés sont propagés, les conflits sont signalés (rclone bisync).</value>
+  </data>
+  <data name="Status_Running" xml:space="preserve">
+    <value>En cours {0:0} %</value>
+  </data>
+  <data name="Status_Never" xml:space="preserve">
+    <value>Jamais exécuté</value>
+  </data>
+  <data name="Status_Error" xml:space="preserve">
+    <value>Échec {0}</value>
+  </data>
+  <data name="Status_Warning" xml:space="preserve">
+    <value>Avertissement {0}</value>
+  </data>
+  <data name="Status_Success" xml:space="preserve">
+    <value>Succès {0}</value>
+  </data>
+  <data name="Ago_Now" xml:space="preserve">
+    <value>à l'instant</value>
+  </data>
+  <data name="Ago_Minutes" xml:space="preserve">
+    <value>il y a {0} min</value>
+  </data>
+  <data name="Ago_Hours" xml:space="preserve">
+    <value>il y a {0} h</value>
+  </data>
+  <data name="Ago_Days" xml:space="preserve">
+    <value>il y a {0} j</value>
+  </data>
+  <data name="Size_Gigabytes" xml:space="preserve">
+    <value>{0:0.0} Go</value>
+  </data>
+  <data name="Size_Megabytes" xml:space="preserve">
+    <value>{0:0.0} Mo</value>
+  </data>
+  <data name="Size_Kilobytes" xml:space="preserve">
+    <value>{0:0} Ko</value>
+  </data>
+  <data name="Size_Bytes" xml:space="preserve">
+    <value>{0} o</value>
+  </data>
+  <data name="Date_Short" xml:space="preserve">
+    <value>dd/MM/yy HH:mm</value>
+  </data>
+  <data name="Date_Full" xml:space="preserve">
+    <value>dd/MM/yyyy HH:mm:ss</value>
+  </data>
+  <data name="Date_History" xml:space="preserve">
+    <value>dd/MM HH:mm</value>
+  </data>
+  <data name="Config_Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Config_Destination" xml:space="preserve">
+    <value>Destination</value>
+  </data>
+  <data name="Config_SourcePlaceholder" xml:space="preserve">
+    <value>C:\Dossier ou remote:chemin</value>
+  </data>
+  <data name="Config_DestinationPlaceholder" xml:space="preserve">
+    <value>D:\Backup ou remote:chemin</value>
+  </data>
+  <data name="Config_ChooseFolder" xml:space="preserve">
+    <value>Choisir un dossier</value>
+  </data>
+  <data name="Config_LocationMissing" xml:space="preserve">
+    <value>Choisissez un dossier local ou un remote rclone</value>
+  </data>
+  <data name="Config_LocationRemote" xml:space="preserve">
+    <value>Remote rclone « {0} »</value>
+  </data>
+  <data name="Config_LocationLocal" xml:space="preserve">
+    <value>Dossier local</value>
+  </data>
+  <data name="Config_Mode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="Config_ModeCopy" xml:space="preserve">
+    <value>Copie  →</value>
+  </data>
+  <data name="Config_ModeMirror" xml:space="preserve">
+    <value>Miroir  ⇉</value>
+  </data>
+  <data name="Config_ModeTwoWay" xml:space="preserve">
+    <value>Bidirectionnel  ⇄</value>
+  </data>
+  <data name="Config_Compare" xml:space="preserve">
+    <value>Comparaison</value>
+  </data>
+  <data name="Config_CompareSizeAndDate" xml:space="preserve">
+    <value>Taille et date de modification</value>
+  </data>
+  <data name="Config_CompareChecksum" xml:space="preserve">
+    <value>Somme de contrôle (--checksum)</value>
+  </data>
+  <data name="Config_CompareSizeOnly" xml:space="preserve">
+    <value>Taille uniquement (--size-only)</value>
+  </data>
+  <data name="Config_Transfers" xml:space="preserve">
+    <value>Transferts parallèles</value>
+  </data>
+  <data name="Config_Deletions" xml:space="preserve">
+    <value>Suppressions</value>
+  </data>
+  <data name="Config_DeletionsTip" xml:space="preserve">
+    <value>Fichiers supprimés ou écrasés côté destination</value>
+  </data>
+  <data name="Config_DeletionsDelete" xml:space="preserve">
+    <value>Supprimer définitivement</value>
+  </data>
+  <data name="Config_DeletionsMove" xml:space="preserve">
+    <value>Déplacer vers un dossier de versions</value>
+  </data>
+  <data name="Config_Bandwidth" xml:space="preserve">
+    <value>Bande passante</value>
+  </data>
+  <data name="Config_BandwidthUnlimited" xml:space="preserve">
+    <value>illimitée</value>
+  </data>
+  <data name="Config_BandwidthTip" xml:space="preserve">
+    <value>ex. 10M (rclone --bwlimit)</value>
+  </data>
+  <data name="Config_BackupDirPlaceholder" xml:space="preserve">
+    <value>Dossier de versions, ex. nas:backup/_versions</value>
+  </data>
+  <data name="Config_Include" xml:space="preserve">
+    <value>Inclure</value>
+  </data>
+  <data name="Config_IncludeHint" xml:space="preserve">
+    <value>un motif par ligne, vide = tout</value>
+  </data>
+  <data name="Config_Exclude" xml:space="preserve">
+    <value>Exclure</value>
+  </data>
+  <data name="Config_ExcludeHint" xml:space="preserve">
+    <value>ex. *.tmp, node_modules/**, /Cache/**</value>
+  </data>
+  <data name="Config_ExcludeFolderOne" xml:space="preserve">
+    <value>« {0} » n'exclut que les fichiers de ce nom. Pour un dossier, écrivez {0}/**</value>
+  </data>
+  <data name="Config_ExcludeFolderMany" xml:space="preserve">
+    <value>{0} n'excluent que les fichiers de ces noms. Pour des dossiers, ajoutez /** (ex. {1}/**)</value>
+  </data>
+  <data name="Config_AlsoExclude" xml:space="preserve">
+    <value>Exclure aussi :</value>
+  </data>
+  <data name="Config_SystemFiles" xml:space="preserve">
+    <value>Fichiers système</value>
+  </data>
+  <data name="Config_SystemFilesTip" xml:space="preserve">
+    <value>Thumbs.db, desktop.ini, .DS_Store, corbeille ($RECYCLE.BIN), System Volume Information</value>
+  </data>
+  <data name="Config_TempFiles" xml:space="preserve">
+    <value>Fichiers temporaires</value>
+  </data>
+  <data name="Config_TempFilesTip" xml:space="preserve">
+    <value>*.tmp, ~$* (fichiers de verrou Office)</value>
+  </data>
+  <data name="Config_DevFolders" xml:space="preserve">
+    <value>Dossiers de dev</value>
+  </data>
+  <data name="Config_DevFoldersTip" xml:space="preserve">
+    <value>node_modules, bin, obj, .git, à toutes les profondeurs</value>
+  </data>
+  <data name="Config_Command" xml:space="preserve">
+    <value>Commande rclone</value>
+  </data>
+  <data name="Config_CopyCommandTip" xml:space="preserve">
+    <value>Copier la commande dans le presse-papiers</value>
+  </data>
+  <data name="Config_CopyCommand" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="Config_CommandCopied" xml:space="preserve">
+    <value>✓ Copié</value>
+  </data>
+  <data name="Runs_History" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="Runs_Empty" xml:space="preserve">
+    <value>Aucune exécution pour l'instant.</value>
+  </data>
+  <data name="Runs_OpenLogTip" xml:space="preserve">
+    <value>Double-clic : ouvrir le fichier journal de cette exécution</value>
+  </data>
+  <data name="Runs_Log" xml:space="preserve">
+    <value>Journal</value>
+  </data>
+  <data name="Runs_LogOf" xml:space="preserve">
+    <value>Journal de l'exécution du {0}</value>
+  </data>
+  <data name="Runs_OpenFile" xml:space="preserve">
+    <value>Ouvrir le fichier</value>
+  </data>
+  <data name="Runs_OpenFileTip" xml:space="preserve">
+    <value>Ouvre le fichier journal de cette exécution</value>
+  </data>
+  <data name="Runs_OpenFolderTip" xml:space="preserve">
+    <value>Ouvre le dossier des journaux de ce job</value>
+  </data>
+  <data name="History_Success" xml:space="preserve">
+    <value>Succès</value>
+  </data>
+  <data name="History_Warning" xml:space="preserve">
+    <value>Avertissement</value>
+  </data>
+  <data name="History_Interrupted" xml:space="preserve">
+    <value>Interrompu</value>
+  </data>
+  <data name="History_Error" xml:space="preserve">
+    <value>Erreur</value>
+  </data>
+  <data name="History_Done" xml:space="preserve">
+    <value>terminé</value>
+  </data>
+  <data name="History_DoneWithErrors" xml:space="preserve">
+    <value>terminé avec {0}</value>
+  </data>
+  <data name="History_PercentDone" xml:space="preserve">
+    <value>{0:0} % effectué</value>
+  </data>
+  <data name="History_Failed" xml:space="preserve">
+    <value>échec</value>
+  </data>
+  <data name="History_WithCode" xml:space="preserve">
+    <value>{0} (code {1})</value>
+  </data>
+  <data name="History_ErrorsOne" xml:space="preserve">
+    <value>{0} erreur</value>
+  </data>
+  <data name="History_ErrorsMany" xml:space="preserve">
+    <value>{0} erreurs</value>
+  </data>
+  <data name="History_FilesOne" xml:space="preserve">
+    <value>{0} fichier</value>
+  </data>
+  <data name="History_FilesMany" xml:space="preserve">
+    <value>{0} fichiers</value>
+  </data>
+  <data name="Progress_Running" xml:space="preserve">
+    <value>{0} en cours : {1} → {2}</value>
+  </data>
+  <data name="Progress_CopyStopped" xml:space="preserve">
+    <value>Copie arrêtée : {0} → {1}</value>
+  </data>
+  <data name="Progress_MirrorStopped" xml:space="preserve">
+    <value>Miroir arrêté : {0} → {1}</value>
+  </data>
+  <data name="Progress_TwoWayStopped" xml:space="preserve">
+    <value>Bidirectionnel arrêté : {0} → {1}</value>
+  </data>
+  <data name="Progress_TransfersOne" xml:space="preserve">
+    <value>{0} transfert</value>
+  </data>
+  <data name="Progress_TransfersMany" xml:space="preserve">
+    <value>{0} transferts</value>
+  </data>
+  <data name="Progress_Left" xml:space="preserve">
+    <value>reste {0}</value>
+  </data>
+  <data name="Log_Done" xml:space="preserve">
+    <value>terminé, {0}</value>
+  </data>
+  <data name="Log_Interrupted" xml:space="preserve">
+    <value>interrompu par l'utilisateur</value>
+  </data>
+  <data name="Log_FileFailed" xml:space="preserve">
+    <value>fichier journal non enregistré ({0}) : {1}</value>
+  </data>
+  <data name="Log_FileMissingHeading" xml:space="preserve">
+    <value>Fichier journal introuvable</value>
+  </data>
+  <data name="Log_FileMissing" xml:space="preserve">
+    <value>Ce fichier journal n'existe plus (supprimé ou déplacé) :
+{0}</value>
+  </data>
+  <data name="Log_FolderMissingHeading" xml:space="preserve">
+    <value>Aucun fichier journal</value>
+  </data>
+  <data name="Log_FolderMissing" xml:space="preserve">
+    <value>Ce job n'a encore aucun fichier journal dans le dossier des journaux :
+{0}</value>
+  </data>
+  <data name="Log_NoFile" xml:space="preserve">
+    <value>Aucun fichier journal n'a été enregistré pour cette exécution.</value>
+  </data>
+  <data name="Log_Reading" xml:space="preserve">
+    <value>Lecture du fichier journal…</value>
+  </data>
+  <data name="Log_FileMissingInPanel" xml:space="preserve">
+    <value>Fichier journal introuvable (supprimé ou déplacé) :
+{0}</value>
+  </data>
+  <data name="Log_NotRead" xml:space="preserve">
+    <value>Impossible de lire le fichier journal :
+{0}
+
+{1}</value>
+  </data>
+  <data name="Log_NotOpenedHeading" xml:space="preserve">
+    <value>Ouverture impossible</value>
+  </data>
+  <data name="Log_NotOpened" xml:space="preserve">
+    <value>Le système n'a pas pu ouvrir :
+{0}
+
+{1}</value>
+  </data>
+  <data name="Close_StopAndQuit" xml:space="preserve">
+    <value>Arrêter et quitter</value>
+  </data>
+  <data name="Close_Continue" xml:space="preserve">
+    <value>Continuer</value>
+  </data>
+  <data name="Close_HeadingOne" xml:space="preserve">
+    <value>Un job est en cours</value>
+  </data>
+  <data name="Close_HeadingMany" xml:space="preserve">
+    <value>{0} jobs sont en cours</value>
+  </data>
+  <data name="Close_MessageOne" xml:space="preserve">
+    <value>{0}
+
+Si vous quittez, il sera arrêté. Les fichiers déjà copiés restent en place ; les autres seront copiés à la prochaine exécution.</value>
+  </data>
+  <data name="Close_MessageMany" xml:space="preserve">
+    <value>{0}
+
+Si vous quittez, ils seront arrêtés. Les fichiers déjà copiés restent en place ; les autres seront copiés à la prochaine exécution.</value>
+  </data>
+  <data name="Bisync_ExclusionsRemovedHeadingOne" xml:space="preserve">
+    <value>Exclusion retirée d'un job bidirectionnel</value>
+  </data>
+  <data name="Bisync_ExclusionsRemovedHeadingMany" xml:space="preserve">
+    <value>Exclusions retirées d'un job bidirectionnel</value>
+  </data>
+  <data name="Bisync_ExclusionsRemovedOne" xml:space="preserve">
+    <value>{0} n'est plus exclu. À la prochaine exécution, rclone bisync verra les fichiers concernés comme nouveaux des deux côtés :</value>
+  </data>
+  <data name="Bisync_ExclusionsRemovedMany" xml:space="preserve">
+    <value>{0} ne sont plus exclus. À la prochaine exécution, rclone bisync verra les fichiers concernés comme nouveaux des deux côtés :</value>
+  </data>
+  <data name="Bisync_ExclusionsRemovedDetails" xml:space="preserve">
+    <value>• identiques des deux côtés : rien ne change ;
+• modifiés d'un seul côté pendant qu'ils étaient exclus : conflit, les deux versions sont gardées des deux côtés, renommées .conflict1 et .conflict2 ;
+• supprimés d'un côté pendant qu'ils étaient exclus : ils reviennent, recopiés depuis l'autre côté.
+
+Aucun fichier n'est perdu.</value>
+  </data>
+  <data name="Storage_FileTooNew" xml:space="preserve">
+    <value>Le fichier {0} a été créé par une version plus récente de VibeClone (format {1}).</value>
+  </data>
+  <data name="Storage_LoadProblemsHeading" xml:space="preserve">
+    <value>Problèmes au chargement des jobs</value>
+  </data>
+  <data name="Storage_JobsFileHeading" xml:space="preserve">
+    <value>Fichier des jobs illisible</value>
+  </data>
+  <data name="Storage_JobsFile" xml:space="preserve">
+    <value>Le fichier des jobs est endommagé : VibeClone démarre avec une liste vide.
+L'ancien fichier a été conservé ici :
+{1}</value>
+  </data>
+  <data name="Storage_JobsSkippedHeading" xml:space="preserve">
+    <value>Jobs illisibles</value>
+  </data>
+  <data name="Storage_JobsSkippedOne" xml:space="preserve">
+    <value>1 job illisible n'a pas été chargé ; les autres sont chargés normalement.
+Il a été conservé ici :
+{1}</value>
+  </data>
+  <data name="Storage_JobsSkippedMany" xml:space="preserve">
+    <value>{0} jobs illisibles n'ont pas été chargés ; les autres sont chargés normalement.
+Ils ont été conservés ici :
+{1}</value>
+  </data>
+  <data name="Storage_HistoryHeading" xml:space="preserve">
+    <value>Historique illisible</value>
+  </data>
+  <data name="Storage_HistoryFile" xml:space="preserve">
+    <value>Le fichier de l'historique des exécutions est endommagé : les jobs sont chargés, mais sans leur historique.
+L'ancien fichier a été conservé ici :
+{1}</value>
+  </data>
+  <data name="Storage_HistorySkippedOne" xml:space="preserve">
+    <value>L'historique d'un job est illisible : ce job démarre sans historique.
+Il a été conservé ici :
+{1}</value>
+  </data>
+  <data name="Storage_HistorySkippedMany" xml:space="preserve">
+    <value>L'historique de {0} jobs est illisible : ces jobs démarrent sans historique.
+Il a été conservé ici :
+{1}</value>
+  </data>
+  <data name="Storage_JobsUnreadableHeading" xml:space="preserve">
+    <value>Impossible de lire les jobs</value>
+  </data>
+  <data name="Storage_JobsUnreadable" xml:space="preserve">
+    <value>{0}
+
+Pour ne pas écraser vos jobs, les modifications de cette session ne seront pas enregistrées.
+
+Dossier : {1}</value>
+  </data>
+  <data name="Storage_SettingsMovedHeading" xml:space="preserve">
+    <value>Paramètres illisibles</value>
+  </data>
+  <data name="Storage_SettingsMoved" xml:space="preserve">
+    <value>Le fichier des paramètres est endommagé : VibeClone démarre avec les paramètres par défaut.
+L'ancien fichier a été conservé ici :
+{0}</value>
+  </data>
+  <data name="Storage_SettingsUnreadableHeading" xml:space="preserve">
+    <value>Impossible de lire les paramètres</value>
+  </data>
+  <data name="Storage_SettingsUnreadable" xml:space="preserve">
+    <value>{0}
+
+VibeClone démarre avec les paramètres par défaut. Pour ne pas écraser le fichier, les paramètres modifiés pendant cette session ne seront pas enregistrés.
+
+Fichier : {1}</value>
+  </data>
+  <data name="Storage_JobsNotSavedHeading" xml:space="preserve">
+    <value>Impossible d'enregistrer les jobs</value>
+  </data>
+  <data name="Storage_JobsNotSaved" xml:space="preserve">
+    <value>{0}
+
+Vos modifications sont conservées tant que VibeClone reste ouvert. L'enregistrement sera retenté à la prochaine modification.
+
+Dossier : {1}</value>
+  </data>
+  <data name="Storage_JobsNotSavedOnClose" xml:space="preserve">
+    <value>{0}
+
+Si vous quittez maintenant, les dernières modifications seront perdues.</value>
+  </data>
+  <data name="Storage_SettingsNotSavedHeading" xml:space="preserve">
+    <value>Impossible d'enregistrer les paramètres</value>
+  </data>
+  <data name="Storage_SettingsNotSaved" xml:space="preserve">
+    <value>{0}
+
+Les nouveaux paramètres s'appliquent tant que VibeClone reste ouvert.
+
+Fichier : {1}</value>
+  </data>
+  <data name="Preview_Hint" xml:space="preserve">
+    <value>Cliquez sur « Prévisualiser » pour comparer la source et la destination, sans rien modifier. Vous pourrez ensuite changer l'action de chaque fichier pour ce run.</value>
+  </data>
+  <data name="Preview_Comparing" xml:space="preserve">
+    <value>Comparaison de la source et de la destination en cours…</value>
+  </data>
+  <data name="Preview_ToDestination" xml:space="preserve">
+    <value>→ vers la destination</value>
+  </data>
+  <data name="Preview_ToSource" xml:space="preserve">
+    <value>← vers la source</value>
+  </data>
+  <data name="Preview_Deletions" xml:space="preserve">
+    <value>suppressions</value>
+  </data>
+  <data name="Preview_Skipped" xml:space="preserve">
+    <value>ignorés / conflits</value>
+  </data>
+  <data name="Preview_ToTransfer" xml:space="preserve">
+    <value>à transférer</value>
+  </data>
+  <data name="Preview_Search" xml:space="preserve">
+    <value>Chercher un nom</value>
+  </data>
+  <data name="Preview_HideEqual" xml:space="preserve">
+    <value>Masquer les fichiers identiques</value>
+  </data>
+  <data name="Preview_ExpandAll" xml:space="preserve">
+    <value>Tout déplier</value>
+  </data>
+  <data name="Preview_CollapseAll" xml:space="preserve">
+    <value>Tout replier</value>
+  </data>
+  <data name="Preview_ResetActions" xml:space="preserve">
+    <value>Rétablir les actions par défaut</value>
+  </data>
+  <data name="Preview_Size" xml:space="preserve">
+    <value>Taille</value>
+  </data>
+  <data name="Preview_Modified" xml:space="preserve">
+    <value>Modifié</value>
+  </data>
+  <data name="Preview_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Preview_StateTip" xml:space="preserve">
+    <value>État :
++  présent uniquement dans la source
+−  présent uniquement dans la destination
+≠  modifié (la date la plus récente est en gras)
+⚠  conflit : modifié des deux côtés</value>
+  </data>
+  <data name="Preview_ResizeTip" xml:space="preserve">
+    <value>Glisser pour changer la largeur · double-clic : largeur par défaut</value>
+  </data>
+  <data name="Preview_TwoWayNote" xml:space="preserve">
+    <value>Mode bidirectionnel : aperçu en lecture seule. C'est rclone bisync qui décide à l'exécution ; voici ce qu'il devrait faire d'après les listings de sa dernière exécution. Un fichier modifié des deux côtés est gardé en deux versions (renommées .conflict1 et .conflict2).</value>
+  </data>
+  <data name="Preview_TwoWayFirstRunNote" xml:space="preserve">
+    <value>Mode bidirectionnel : aperçu en lecture seule. Première exécution : rclone bisync réunit les deux côtés (--resync), la version la plus récente l'emporte et rien n'est supprimé. Les exécutions suivantes propageront aussi les suppressions.</value>
+  </data>
+  <data name="Preview_EmptyFolder" xml:space="preserve">
+    <value>vide</value>
+  </data>
+  <data name="Preview_NotInSource" xml:space="preserve">
+    <value>Absent de la source</value>
+  </data>
+  <data name="Preview_NotInDestination" xml:space="preserve">
+    <value>Absent de la destination</value>
+  </data>
+  <data name="Preview_FolderNoFile" xml:space="preserve">
+    <value>Dossier sans fichier de ce côté</value>
+  </data>
+  <data name="Preview_FolderSize" xml:space="preserve">
+    <value>Taille totale des fichiers du dossier de ce côté</value>
+  </data>
+  <data name="Preview_FolderDate" xml:space="preserve">
+    <value>Fichier le plus récent : {0}</value>
+  </data>
+  <data name="Preview_ChangesOne" xml:space="preserve">
+    <value>{0} fichier différent</value>
+  </data>
+  <data name="Preview_ChangesMany" xml:space="preserve">
+    <value>{0} fichiers différents</value>
+  </data>
+  <data name="Preview_NothingToTransfer" xml:space="preserve">
+    <value>rien à transférer</value>
+  </data>
+  <data name="Preview_SizeToTransfer" xml:space="preserve">
+    <value>{0} à transférer</value>
+  </data>
+  <data name="Filter_NoDifference" xml:space="preserve">
+    <value>Aucune différence : la source et la destination sont identiques.</value>
+  </data>
+  <data name="Filter_NoneToDestination" xml:space="preserve">
+    <value>Aucun fichier à copier vers la destination.</value>
+  </data>
+  <data name="Filter_NoneToSource" xml:space="preserve">
+    <value>Aucun fichier à copier vers la source.</value>
+  </data>
+  <data name="Filter_NoneToDelete" xml:space="preserve">
+    <value>Aucun fichier à supprimer.</value>
+  </data>
+  <data name="Filter_NoneSkipped" xml:space="preserve">
+    <value>Aucun fichier ignoré.</value>
+  </data>
+  <data name="Filter_NoneToTransfer" xml:space="preserve">
+    <value>Aucun fichier à transférer.</value>
+  </data>
+  <data name="Filter_NoName" xml:space="preserve">
+    <value>Aucun nom ne contient « {0} ».</value>
+  </data>
+  <data name="Filter_NoNameModified" xml:space="preserve">
+    <value>Aucun nom ne contient « {0} » parmi les fichiers modifiés.</value>
+  </data>
+  <data name="Filter_NoNameToDestination" xml:space="preserve">
+    <value>Aucun nom ne contient « {0} » parmi les fichiers à copier vers la destination.</value>
+  </data>
+  <data name="Filter_NoNameToSource" xml:space="preserve">
+    <value>Aucun nom ne contient « {0} » parmi les fichiers à copier vers la source.</value>
+  </data>
+  <data name="Filter_NoNameToDelete" xml:space="preserve">
+    <value>Aucun nom ne contient « {0} » parmi les fichiers à supprimer.</value>
+  </data>
+  <data name="Filter_NoNameSkipped" xml:space="preserve">
+    <value>Aucun nom ne contient « {0} » parmi les fichiers ignorés.</value>
+  </data>
+  <data name="Filter_NoNameToTransfer" xml:space="preserve">
+    <value>Aucun nom ne contient « {0} » parmi les fichiers à transférer.</value>
+  </data>
+  <data name="Action_CopyToDestination" xml:space="preserve">
+    <value>Copier vers la destination  →</value>
+  </data>
+  <data name="Action_CopyToSource" xml:space="preserve">
+    <value>←  Copier vers la source</value>
+  </data>
+  <data name="Action_DeleteFromSource" xml:space="preserve">
+    <value>Supprimer de la source</value>
+  </data>
+  <data name="Action_DeleteFromDestination" xml:space="preserve">
+    <value>Supprimer de la destination</value>
+  </data>
+  <data name="Action_Skip" xml:space="preserve">
+    <value>Ignorer pour ce run</value>
+  </data>
+  <data name="Action_None" xml:space="preserve">
+    <value>Ne rien faire</value>
+  </data>
+  <data name="Action_CreateInDestination" xml:space="preserve">
+    <value>Créer dans la destination  →</value>
+  </data>
+  <data name="Action_CreateInSource" xml:space="preserve">
+    <value>←  Créer dans la source</value>
+  </data>
+  <data name="Action_Changed" xml:space="preserve">
+    <value>Modifié pour ce run (par défaut : {0}) — clic droit pour rétablir</value>
+  </data>
+  <data name="Action_FolderToLeft" xml:space="preserve">
+    <value>←  Rendre la source identique à la destination</value>
+  </data>
+  <data name="Action_FolderToRight" xml:space="preserve">
+    <value>Rendre la destination identique à la source  →</value>
+  </data>
+  <data name="Action_FolderSkip" xml:space="preserve">
+    <value>Ignorer tout le dossier pour ce run</value>
+  </data>
+  <data name="Action_ResetFolder" xml:space="preserve">
+    <value>Rétablir les actions par défaut du dossier</value>
+  </data>
+  <data name="Action_Reset" xml:space="preserve">
+    <value>Rétablir l'action par défaut</value>
+  </data>
+  <data name="Done_DeletedFromSource" xml:space="preserve">
+    <value>Supprimé de la source par l'exécution</value>
+  </data>
+  <data name="Done_DeletedFromDestination" xml:space="preserve">
+    <value>Supprimé de la destination par l'exécution</value>
+  </data>
+  <data name="Done_CreatedInDestination" xml:space="preserve">
+    <value>Créé dans la destination par l'exécution</value>
+  </data>
+  <data name="Done_CopiedToDestination" xml:space="preserve">
+    <value>Copié vers la destination par l'exécution</value>
+  </data>
+  <data name="Done_CreatedInSource" xml:space="preserve">
+    <value>Créé dans la source par l'exécution</value>
+  </data>
+  <data name="Done_CopiedToSource" xml:space="preserve">
+    <value>Copié vers la source par l'exécution</value>
+  </data>
+  <data name="Done_Processed" xml:space="preserve">
+    <value>Traité par l'exécution</value>
+  </data>
+  <data name="Done_FolderOne" xml:space="preserve">
+    <value>{0} fichier du dossier traité par l'exécution</value>
+  </data>
+  <data name="Done_FolderMany" xml:space="preserve">
+    <value>{0} fichiers du dossier traités par l'exécution</value>
+  </data>
+  <data name="Transfer_One" xml:space="preserve">
+    <value>Transfert en cours : {0:0} % ({1} sur {2})</value>
+  </data>
+  <data name="Transfer_Many" xml:space="preserve">
+    <value>Transfert en cours : {0} fichiers, {1:0} % ({2} sur {3})</value>
+  </data>
+  <data name="State_FolderOnlyInSource" xml:space="preserve">
+    <value>Dossier présent uniquement dans la source</value>
+  </data>
+  <data name="State_FolderOnlyInDestination" xml:space="preserve">
+    <value>Dossier présent uniquement dans la destination</value>
+  </data>
+  <data name="State_ConflictsOne" xml:space="preserve">
+    <value>Contient {0} conflit</value>
+  </data>
+  <data name="State_ConflictsMany" xml:space="preserve">
+    <value>Contient {0} conflits</value>
+  </data>
+  <data name="State_DeletedFromDestination" xml:space="preserve">
+    <value>Supprimé de la destination depuis la dernière exécution</value>
+  </data>
+  <data name="State_DeletedFromSource" xml:space="preserve">
+    <value>Supprimé de la source depuis la dernière exécution</value>
+  </data>
+  <data name="State_ModifiedInSourceDeletedFromDestination" xml:space="preserve">
+    <value>Modifié dans la source, supprimé de la destination depuis la dernière exécution</value>
+  </data>
+  <data name="State_ModifiedInDestinationDeletedFromSource" xml:space="preserve">
+    <value>Modifié dans la destination, supprimé de la source depuis la dernière exécution</value>
+  </data>
+  <data name="State_ModifiedOnBothSides" xml:space="preserve">
+    <value>Modifié des deux côtés depuis la dernière exécution : rclone gardera les deux versions (.conflict1 et .conflict2)</value>
+  </data>
+  <data name="State_ModifiedInSource" xml:space="preserve">
+    <value>Modifié dans la source depuis la dernière exécution</value>
+  </data>
+  <data name="State_ModifiedInDestination" xml:space="preserve">
+    <value>Modifié dans la destination depuis la dernière exécution</value>
+  </data>
+  <data name="State_OnlyInSource" xml:space="preserve">
+    <value>Présent uniquement dans la source</value>
+  </data>
+  <data name="State_OnlyInDestination" xml:space="preserve">
+    <value>Présent uniquement dans la destination</value>
+  </data>
+  <data name="State_NewerInSource" xml:space="preserve">
+    <value>Modifié : plus récent dans la source</value>
+  </data>
+  <data name="State_NewerInDestination" xml:space="preserve">
+    <value>Modifié : plus récent dans la destination</value>
+  </data>
+  <data name="State_Conflict" xml:space="preserve">
+    <value>Conflit : modifié des deux côtés depuis la dernière synchro</value>
+  </data>
+  <data name="State_Equal" xml:space="preserve">
+    <value>Identique</value>
+  </data>
+  <data name="Exclude_File" xml:space="preserve">
+    <value>Ce fichier uniquement</value>
+  </data>
+  <data name="Exclude_FileName" xml:space="preserve">
+    <value>Tous les fichiers nommés « {0} »</value>
+  </data>
+  <data name="Exclude_Extension" xml:space="preserve">
+    <value>Tous les fichiers .{0}</value>
+  </data>
+  <data name="Exclude_Folder" xml:space="preserve">
+    <value>Ce dossier uniquement</value>
+  </data>
+  <data name="Exclude_FolderName" xml:space="preserve">
+    <value>Tous les dossiers nommés « {0} »</value>
+  </data>
+  <data name="Exclude_Tip" xml:space="preserve">
+    <value>Ajoute « {0} » aux exclusions du job (onglet Configuration) et le retire de l'aperçu</value>
+  </data>
+  <data name="Preview_SortTip" xml:space="preserve">
+    <value>Cliquer pour trier · cliquer à nouveau pour inverser</value>
+  </data>
+  <data name="Preview_CardTip" xml:space="preserve">
+    <value>Afficher seulement ces fichiers · cliquer à nouveau pour tout afficher</value>
+  </data>
+</root>

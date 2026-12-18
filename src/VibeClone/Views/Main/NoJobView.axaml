@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:chrome="using:Avalonia.Controls.Chrome"
+             xmlns:l="using:VibeClone.Localization"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="760"
+             x:Class="VibeClone.Views.Main.NoJobView">
+
+    <!-- Shown instead of JobDetailView when no job is selected -->
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Empty header: sits in the window's title bar and is used to drag it -->
+        <Border Grid.Row="0" Height="72" Background="Transparent"
+                chrome:WindowDecorationProperties.ElementRole="TitleBar" />
+
+        <StackPanel Grid.Row="1" Spacing="8" Margin="24"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="{x:Static l:Strings.NoJob_Heading}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+            <TextBlock Classes="hint" HorizontalAlignment="Center" TextAlignment="Center"
+                       Text="{x:Static l:Strings.NoJob_Text}" />
+            <Button x:Name="btnCreateJob" Content="{x:Static l:Strings.NoJob_Create}" Classes="accent"
+                    HorizontalAlignment="Center" Margin="0,8,0,0" Click="btnCreateJob_Click" />
+        </StackPanel>
+    </Grid>
+</UserControl>

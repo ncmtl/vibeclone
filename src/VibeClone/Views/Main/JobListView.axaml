@@ -1,0 +1,76 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:chrome="using:Avalonia.Controls.Chrome"
+             xmlns:l="using:VibeClone.Localization"
+             mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="760"
+             x:Class="VibeClone.Views.Main.JobListView">
+
+    <!-- Sidebar: job list -->
+    <Border Background="#18808080">
+        <DockPanel Margin="12">
+
+            <!-- Header: sits in the window's title bar and is used to drag it -->
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="4,4,4,12" Background="Transparent"
+                  chrome:WindowDecorationProperties.ElementRole="TitleBar">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Image x:Name="imgLogo" Source="/Assets/vibeclone.png" Width="28" Height="28"
+                               VerticalAlignment="Center" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                        <TextBlock Text="VibeClone" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <!-- Under the title text: logo width + spacing -->
+                    <TextBlock x:Name="lblSummary" Classes="hint" Margin="36,0,0,0" />
+                </StackPanel>
+                <Button x:Name="btnNewJob" Grid.Column="1" Content="{x:Static l:Strings.List_New}" Classes="accent"
+                        VerticalAlignment="Center" Click="btnNewJob_Click"
+                        chrome:WindowDecorationProperties.ElementRole="User" />
+            </Grid>
+
+            <TextBox x:Name="txtSearch" DockPanel.Dock="Top" PlaceholderText="{x:Static l:Strings.List_Search}"
+                     Margin="0,0,0,8" TextChanged="txtSearch_TextChanged" />
+
+            <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,8,0,0">
+                <!-- Shown once a newer version was found (see MainView.CheckUpdatesAtStartupAsync) -->
+                <Button x:Name="btnUpdate" Classes="accent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        IsVisible="False" Click="btnUpdate_Click" />
+                <Button x:Name="btnRunAll" Content="{x:Static l:Strings.List_RunAll}" HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center" Click="btnRunAll_Click" />
+                <Button x:Name="btnSettings" Content="{x:Static l:Strings.List_Settings}" HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center" Click="btnSettings_Click" />
+                <Border x:Name="pnlMockNote" Classes="note" IsVisible="False">
+                    <TextBlock x:Name="lblMockNote" TextAlignment="Center" />
+                </Border>
+                <!-- One line: VibeClone's version on the left, rclone's status on the right (trimmed if too long) -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                    <TextBlock x:Name="lblVersion" Classes="hint" HorizontalAlignment="Left" />
+                    <TextBlock x:Name="lblRclone" Grid.Column="1" Classes="hint" HorizontalAlignment="Right"
+                               TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="{x:Static l:Strings.Rclone_SummaryChecking}" />
+                </Grid>
+            </StackPanel>
+
+            <!-- Jobs can be reordered: drag and drop (pointer handlers in the code-behind), right-click menu, Alt+↑/↓ -->
+            <Panel>
+                <ListBox x:Name="lstJobs" Background="Transparent" SelectionChanged="lstJobs_SelectionChanged" />
+                <!-- See-through copy of the dragged job, following the pointer up and down; placed with its margin.
+                     Solid background (the theme's, light or dark), see-through as a whole: the jobs under it barely
+                     show, so its text stays readable. Neutral border: the drop line is the only accent. Drawn a little to
+                     the right of its job (GhostIndent), so the dot of the drop line stays in sight -->
+                <Border x:Name="bdrDragGhost" VerticalAlignment="Top" HorizontalAlignment="Left" Padding="10,8"
+                        CornerRadius="4" Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                        BorderBrush="#60808080"
+                        BorderThickness="1" BoxShadow="0 4 12 0 #60000000" Opacity="0.75"
+                        IsHitTestVisible="False" IsVisible="False" />
+                <!-- Where the dragged job will go: a dot and a thick line, centered on the gap between two jobs (moved
+                     with its top margin). Declared after the copy so it is drawn over it -->
+                <Grid x:Name="pnlDropLine" Height="10" VerticalAlignment="Top" Margin="2,0" ColumnDefinitions="Auto,*"
+                      IsHitTestVisible="False" IsVisible="False">
+                    <Ellipse Width="10" Height="10" Fill="{DynamicResource SystemAccentColor}" />
+                    <Border Grid.Column="1" Height="4" CornerRadius="2" Margin="-2,0,0,0" VerticalAlignment="Center"
+                            Background="{DynamicResource SystemAccentColor}" />
+                </Grid>
+            </Panel>
+        </DockPanel>
+    </Border>
+</UserControl>

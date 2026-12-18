@@ -1,0 +1,193 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="using:VibeClone.Localization"
+             mc:Ignorable="d" d:DesignWidth="860" d:DesignHeight="560"
+             x:Class="VibeClone.Views.Main.JobDetail.Compare.CompareView">
+
+    <UserControl.Styles>
+        <!-- Tooltips show full paths: wider than the theme's default so they rarely wrap -->
+        <Style Selector="ToolTip">
+            <Setter Property="MaxWidth" Value="720" />
+        </Style>
+        <!-- Preview rows (see Show / UpdateCompareVisibility): one in two striped, highlighted under the pointer -->
+        <Style Selector="Border.compareRow.striped">
+            <Setter Property="Background" Value="#1E808080" />
+        </Style>
+        <Style Selector="Border.compareRow:pointerover">
+            <Setter Property="Background" Value="#40808080" />
+        </Style>
+        <!-- Sortable column headers (see sortHeader_Tapped) -->
+        <Style Selector="TextBlock.sortHeader">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="ToolTip.Tip" Value="{x:Static l:Strings.Preview_SortTip}" />
+        </Style>
+        <Style Selector="TextBlock.sortHeader:pointerover">
+            <Setter Property="TextDecorations" Value="Underline" />
+        </Style>
+        <!-- Number of differing files after a folder's name (see AddSideCells) -->
+        <Style Selector="Border.changesBadge">
+            <Setter Property="Background" Value="#33808080" />
+            <Setter Property="CornerRadius" Value="7" />
+            <Setter Property="Padding" Value="6,0" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="MinWidth" Value="18" />
+            <Setter Property="Height" Value="15" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.changesBadge > TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="Opacity" Value="0.85" />
+        </Style>
+        <!-- Counter cards that filter the grid -->
+        <Style Selector="Border.filterCard">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="ToolTip.Tip" Value="{x:Static l:Strings.Preview_CardTip}" />
+        </Style>
+        <Style Selector="Border.filterCard:pointerover">
+            <Setter Property="Background" Value="#26808080" />
+        </Style>
+        <Style Selector="Border.filterCard.selected">
+            <Setter Property="Background" Value="#26808080" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemAccentColor}" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Preview (dry-run): source / destination comparison -->
+    <DockPanel Margin="0,8,8,8">
+
+        <!-- Counters (recomputed on every action change). Clicking a card shows only its files, clicking it again
+             shows everything (see cardFilter_Tapped; DoubleTapped too, a quick second click being a double tap); the
+             2 px border is always there so selecting does not move them -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <Border x:Name="cardToRight" Classes="card filterCard" Padding="10,4" Tapped="cardFilter_Tapped" DoubleTapped="cardFilter_Tapped">
+                <StackPanel>
+                    <TextBlock x:Name="lblPreviewToRight" Text="—" FontSize="18" FontWeight="SemiBold" Foreground="#2E9E5B" />
+                    <TextBlock Classes="hint" Text="{x:Static l:Strings.Preview_ToDestination}" />
+                </StackPanel>
+            </Border>
+            <Border x:Name="cardToLeft" Classes="card filterCard" Padding="10,4" Tapped="cardFilter_Tapped" DoubleTapped="cardFilter_Tapped">
+                <StackPanel>
+                    <TextBlock x:Name="lblPreviewToLeft" Text="—" FontSize="18" FontWeight="SemiBold" Foreground="#2F7FD8" />
+                    <TextBlock Classes="hint" Text="{x:Static l:Strings.Preview_ToSource}" />
+                </StackPanel>
+            </Border>
+            <Border x:Name="cardDelete" Classes="card filterCard" Padding="10,4" Tapped="cardFilter_Tapped" DoubleTapped="cardFilter_Tapped">
+                <StackPanel>
+                    <TextBlock x:Name="lblPreviewDelete" Text="—" FontSize="18" FontWeight="SemiBold" Foreground="#D9534F" />
+                    <TextBlock Classes="hint" Text="{x:Static l:Strings.Preview_Deletions}" />
+                </StackPanel>
+            </Border>
+            <Border x:Name="cardSkip" Classes="card filterCard" Padding="10,4" Tapped="cardFilter_Tapped" DoubleTapped="cardFilter_Tapped">
+                <StackPanel>
+                    <TextBlock x:Name="lblPreviewSkip" Text="—" FontSize="18" FontWeight="SemiBold" Foreground="#8A8A8A" />
+                    <TextBlock Classes="hint" Text="{x:Static l:Strings.Preview_Skipped}" />
+                </StackPanel>
+            </Border>
+            <Border x:Name="cardTransfer" Classes="card filterCard" Padding="10,4" Tapped="cardFilter_Tapped" DoubleTapped="cardFilter_Tapped">
+                <StackPanel>
+                    <TextBlock x:Name="lblPreviewSize" Text="—" FontSize="18" FontWeight="SemiBold" />
+                    <TextBlock Classes="hint" Text="{x:Static l:Strings.Preview_ToTransfer}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Comparison toolbar -->
+        <!-- The search box takes the space left (10* against *, up to 260), so the toolbar fits narrow windows -->
+        <Grid x:Name="pnlCompareToolbar" DockPanel.Dock="Top" Margin="0,0,0,8" IsVisible="False">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="10*" MinWidth="140" MaxWidth="260" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <!-- Search on the name (case and accents ignored), see CompareFilter -->
+            <TextBox x:Name="txtCompareSearch" VerticalAlignment="Center"
+                     Classes="clearButton" PlaceholderText="{x:Static l:Strings.Preview_Search}" TextChanged="txtCompareSearch_TextChanged" />
+            <CheckBox x:Name="chkHideEqual" Grid.Column="1" Content="{x:Static l:Strings.Preview_HideEqual}" IsChecked="True"
+                      Margin="12,0" IsCheckedChanged="chkHideEqual_Changed" />
+            <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6">
+                <Button x:Name="btnExpandAll" Content="{x:Static l:Strings.Preview_ExpandAll}" Click="btnExpandAll_Click" />
+                <Button x:Name="btnCollapseAll" Content="{x:Static l:Strings.Preview_CollapseAll}" Click="btnCollapseAll_Click" />
+                <Button x:Name="btnResetActions" Content="{x:Static l:Strings.Preview_ResetActions}" Click="btnResetActions_Click" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Bidirectional job: rclone bisync decides, the preview only shows what it should do (ComparePreview.IsReadOnly) -->
+        <Border x:Name="pnlReadOnlyNote" DockPanel.Dock="Top" Classes="card" Padding="10,6" Margin="0,0,0,8" IsVisible="False">
+            <TextBlock x:Name="lblReadOnlyNote" TextWrapping="Wrap" />
+        </Border>
+
+        <!-- Full source and destination paths, above their half of the grid (same columns as the rows, set by
+             ApplyColumnLayout); long paths wrap instead of being truncated -->
+        <Grid x:Name="pnlComparePaths" DockPanel.Dock="Top"
+              Margin="8,0,8,6" IsVisible="False">
+            <TextBlock x:Name="lblComparePathLeft" Grid.Column="0" Grid.ColumnSpan="3" TextWrapping="Wrap"
+                       VerticalAlignment="Center" />
+            <TextBlock x:Name="lblComparePathArrow" Grid.Column="3" Grid.ColumnSpan="2" FontSize="16" Opacity="0.6"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <TextBlock x:Name="lblComparePathRight" Grid.Column="5" Grid.ColumnSpan="3" TextWrapping="Wrap"
+                       VerticalAlignment="Center" Margin="8,0,0,0" />
+        </Grid>
+
+        <!-- Column headers: same columns as the rows (set by ApplyColumnLayout), with the handles that resize them
+             (added by AddColumnHandles) -->
+        <Border x:Name="pnlCompareHeader" DockPanel.Dock="Top" Background="#22808080" CornerRadius="6,6,0,0"
+                Padding="8,6" IsVisible="False">
+            <!-- Clicking a name, size or date header sorts the rows (texts set by UpdateSortHeaders, with ▲ / ▼; DoubleTapped
+                 too, so a quick second click reverses again);
+                 the transparent background makes the whole cell clickable -->
+            <Grid x:Name="grdCompareHeader">
+                <TextBlock x:Name="lblSortLeftName" Grid.Column="0" Classes="sortHeader" FontWeight="SemiBold" FontSize="13"
+                           Text="{x:Static l:Strings.Config_Source}" Tapped="sortHeader_Tapped" DoubleTapped="sortHeader_Tapped" />
+                <TextBlock x:Name="lblSortLeftSize" Grid.Column="1" Classes="hint sortHeader" Text="{x:Static l:Strings.Preview_Size}"
+                           TextAlignment="Right" Padding="0,0,8,0" Tapped="sortHeader_Tapped" DoubleTapped="sortHeader_Tapped" />
+                <!-- Dates start a little after their column's edge, where the resize handle is (see DateIndent) -->
+                <TextBlock x:Name="lblSortLeftDate" Grid.Column="2" Classes="hint sortHeader" Text="{x:Static l:Strings.Preview_Modified}" Margin="6,0,0,0"
+                           Tapped="sortHeader_Tapped" DoubleTapped="sortHeader_Tapped" />
+                <!-- State column (icons + − ≠ ⚠, see CompareStateIcon): too narrow for a title, a legend in the tooltip -->
+                <Border x:Name="pnlStateHeader" Grid.Column="3" Background="Transparent"
+                        ToolTip.Tip="{x:Static l:Strings.Preview_StateTip}">
+                    <TextBlock Classes="hint" Text="±" FontWeight="Bold" HorizontalAlignment="Center" />
+                </Border>
+                <TextBlock Grid.Column="4" FontWeight="SemiBold" FontSize="13" Text="{x:Static l:Strings.Preview_Action}" HorizontalAlignment="Center" />
+                <TextBlock x:Name="lblSortRightName" Grid.Column="5" Classes="sortHeader" FontWeight="SemiBold" FontSize="13"
+                           Text="{x:Static l:Strings.Config_Destination}" Margin="8,0,0,0" Tapped="sortHeader_Tapped" DoubleTapped="sortHeader_Tapped" />
+                <TextBlock x:Name="lblSortRightSize" Grid.Column="6" Classes="hint sortHeader" Text="{x:Static l:Strings.Preview_Size}"
+                           TextAlignment="Right" Padding="0,0,8,0" Tapped="sortHeader_Tapped" DoubleTapped="sortHeader_Tapped" />
+                <TextBlock x:Name="lblSortRightDate" Grid.Column="7" Classes="hint sortHeader" Text="{x:Static l:Strings.Preview_Modified}" Margin="6,0,0,0"
+                           Tapped="sortHeader_Tapped" DoubleTapped="sortHeader_Tapped" />
+            </Grid>
+        </Border>
+
+        <!-- rclone is comparing the source and the destination (see ShowComparing): long on big folders -->
+        <StackPanel x:Name="pnlComparing" DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,8" IsVisible="False">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <TextBlock x:Name="lblComparing" VerticalAlignment="Center" />
+                <Button x:Name="btnCancelComparing" Grid.Column="1" Content="{x:Static l:Strings.Common_Cancel}" Click="btnCancelComparing_Click" />
+            </Grid>
+            <ProgressBar x:Name="prgComparing" IsIndeterminate="True" Height="4" />
+        </StackPanel>
+
+        <TextBlock x:Name="lblPreviewEmpty" DockPanel.Dock="Top" Classes="hint"
+                   Text="{x:Static l:Strings.Preview_Hint}" />
+
+        <Border Background="#0C808080" CornerRadius="0,0,6,6">
+            <Panel>
+                <!-- Virtualized: pnlCompare is as tall as all the rows, but only those around the viewport exist,
+                     each placed at its row's top (see RealizeRows, CompareRowWindow); scrolling builds the others -->
+                <ScrollViewer x:Name="scrCompare" ScrollChanged="scrCompare_ScrollChanged">
+                    <Panel x:Name="pnlCompare" VerticalAlignment="Top" />
+                </ScrollViewer>
+                <!-- Shown when the filters leave no row (see UpdateCompareVisibility) -->
+                <TextBlock x:Name="lblCompareNoMatch" Classes="hint" Margin="12,10" IsVisible="False" />
+            </Panel>
+        </Border>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="using:VibeClone.Localization"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="560"
+             x:Class="VibeClone.Views.Main.JobDetail.JobRunsView">
+
+    <!-- "Runs" tab of a job: history on top, log of the selected run (else the current / last one) below -->
+    <Grid RowDefinitions="Auto,*,Auto,Auto,2*" Margin="0,8,8,8">
+        <TextBlock Grid.Row="0" Text="{x:Static l:Strings.Runs_History}" FontWeight="SemiBold" Margin="0,0,0,4" />
+        <!-- A run selected: its log below; clicking it again goes back to the current / last run's -->
+        <ListBox x:Name="lstHistory" Grid.Row="1" Background="Transparent" SelectionMode="Single,Toggle"
+                 SelectionChanged="lstHistory_SelectionChanged" DoubleTapped="lstHistory_DoubleTapped" />
+        <GridSplitter Grid.Row="2" Height="6" Background="Transparent" ResizeDirection="Rows" />
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto" Margin="0,4,0,4">
+            <TextBlock x:Name="lblLog" Text="{x:Static l:Strings.Runs_Log}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <Button x:Name="btnOpenLogFile" Grid.Column="1" Content="{x:Static l:Strings.Runs_OpenFile}" Margin="0,0,8,0"
+                    ToolTip.Tip="{x:Static l:Strings.Runs_OpenFileTip}" Click="btnOpenLogFile_Click" />
+            <Button x:Name="btnOpenLogsFolder" Grid.Column="2" Content="{x:Static l:Strings.Settings_LogsFolder}"
+                    ToolTip.Tip="{x:Static l:Strings.Runs_OpenFolderTip}" Click="btnOpenLogsFolder_Click" />
+        </Grid>
+        <TextBox x:Name="txtLog" Grid.Row="4" IsReadOnly="True" IsUndoEnabled="False" AcceptsReturn="True" TextWrapping="NoWrap"
+                 FontFamily="Cascadia Mono, Consolas, monospace" FontSize="12" />
+    </Grid>
+</UserControl>
