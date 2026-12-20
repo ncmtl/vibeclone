@@ -585,6 +585,26 @@ public sealed partial class RealRcloneTests : IDisposable
     }
 
     [Fact]
+    public async Task RunAPlan_SpacesInTheFolderAndFileNames()
+    {
+        var rclone = await RealRclone();
+        var source = Path.Combine(_root, "mon dossier source");
+        var destination = Path.Combine(_root, "ma destination");
+        WriteFile(source, "sous dossier/un fichier.txt", "aaa");
+        WriteFile(destination, "en trop/vieux fichier.txt", "à supprimer");
+        Directory.CreateDirectory(Path.Combine(source, "dossier vide"));
+        var job = new SyncRequest { Source = source, Destination = destination, Mode = SyncMode.Sync };
+        var plan = SyncActions.Plan(await rclone.CompareAsync(job, Token), job.Mode);
+        var reports = new Reports();
+
+        var outcome = await rclone.RunAsync(job, plan, reports, Token);
+
+        Assert.Equal(RunOutcomeKind.Completed, outcome.Kind);
+        Assert.Equal(plan.OrderBy(t => t.Path, StringComparer.Ordinal), reports.Files.OrderBy(t => t.Path, StringComparer.Ordinal));
+        Assert.All(await rclone.CompareAsync(job, Token), i => Assert.Equal(CompareState.Equal, i.State));
+    }
+
+    [Fact]
     public async Task RunAPlan_BackupFolder_DeletedAndReplacedFilesKeptThere()
     {
         var rclone = await RealRclone();

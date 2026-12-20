@@ -97,6 +97,18 @@ public class JobFormTests
     }
 
     [Theory]
+    [InlineData(@" C:\Mes photos", @"C:\Mes photos")]
+    [InlineData(@"C:\Mes photos ", @"C:\Mes photos")]
+    [InlineData("\tnas:mes sauvegardes \r\n", "nas:mes sauvegardes")]
+    [InlineData(@"C:\Mes photos", @"C:\Mes photos")]
+    [InlineData("   ", "")]
+    [InlineData(null, "")]
+    public void TextToPath_SpacesAroundRemoved_SpacesInsideKept(string? text, string path)
+    {
+        Assert.Equal(path, JobForm.TextToPath(text));
+    }
+
+    [Theory]
     [InlineData(null)]
     [InlineData("")]
     [InlineData("   ")]

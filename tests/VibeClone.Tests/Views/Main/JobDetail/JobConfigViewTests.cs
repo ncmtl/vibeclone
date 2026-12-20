@@ -76,6 +76,20 @@ public class JobConfigViewTests
     }
 
     [AvaloniaFact]
+    public void CopyTo_PathsWithoutTheSpacesAroundThem()
+    {
+        _view.Load(Definition());
+        Control<TextBox>("txtSource").Text = @" C:\Mes photos ";
+        Control<TextBox>("txtDestination").Text = "nas:mes sauvegardes ";
+        Control<TextBox>("txtBackupDir").Text = " nas:anciennes versions";
+        var copy = new JobDefinition();
+
+        _view.CopyTo(copy);
+
+        Assert.Equal((@"C:\Mes photos", "nas:mes sauvegardes", "nas:anciennes versions"), (copy.Source, copy.Destination, copy.BackupDir));
+    }
+
+    [AvaloniaFact]
     public void ExcludeWarning_FollowsTheRules()
     {
         var def = Definition();

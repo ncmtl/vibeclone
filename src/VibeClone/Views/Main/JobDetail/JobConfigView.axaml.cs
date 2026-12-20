@@ -101,12 +101,12 @@ public partial class JobConfigView : UserControl
     /// <summary>Copies the form into a job's definition (the name aside).</summary>
     public void CopyTo(JobDefinition def)
     {
-        def.Source = txtSource.Text ?? "";
-        def.Destination = txtDestination.Text ?? "";
+        def.Source = JobForm.TextToPath(txtSource.Text);
+        def.Destination = JobForm.TextToPath(txtDestination.Text);
         def.Mode = SelectedMode;
         def.Compare = JobForm.IndexToCompare(cboCompare.SelectedIndex);
         def.Deletion = JobForm.IndexToDeletion(cboDeletion.SelectedIndex);
-        def.BackupDir = txtBackupDir.Text ?? "";
+        def.BackupDir = JobForm.TextToPath(txtBackupDir.Text);
         def.Transfers = (int)(numTransfers.Value ?? 4);
         def.BwLimit = txtBwLimit.Text ?? "";
         def.Include.Clear();

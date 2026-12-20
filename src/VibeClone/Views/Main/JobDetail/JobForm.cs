@@ -20,6 +20,13 @@ public static class JobForm
         return Strings.Config_LocationLocal;
     }
 
+    /// <summary>
+    /// Text of a path field (source, destination, backup folder) to the path given to rclone: without the spaces around
+    /// it, easily left by a copy and paste. rclone takes them as part of the path: with a space in front it reads the
+    /// path as a remote with an invalid name, with one at the end it looks for a folder that does not exist.
+    /// </summary>
+    public static string TextToPath(string? text) => (text ?? "").Trim();
+
     // Items of cboCompare and cboDeletion, in the order they appear in JobDetailView.axaml.
     private static readonly CompareMode[] _compareItems = [CompareMode.SizeAndDate, CompareMode.Checksum, CompareMode.SizeOnly];
     private static readonly DeletionMode[] _deletionItems = [DeletionMode.Delete, DeletionMode.MoveToBackupDir];
