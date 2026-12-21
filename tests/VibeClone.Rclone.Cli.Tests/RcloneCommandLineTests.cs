@@ -89,14 +89,14 @@ public class RcloneCommandLineTests
 
         Assert.Equal(
             ["copy", @"C:\Mes documents", "nas:mes docs", "-v", "--use-json-log", "--stats", "1s", "--modify-window", "1s", "--backup-dir", "nas:mes versions",
-             "--transfers", "4", "--filter", "- /Mes fichiers/**"],
+             "--transfers", "1", "--filter", "- /Mes fichiers/**"],
             args);
     }
 
     [Fact]
     public void Format_Defaults()
     {
-        Assert.Equal(@"rclone copy C:\Docs nas:docs -v --use-json-log --stats 1s --modify-window 1s --transfers 4", RcloneCommandLine.Format(Job()));
+        Assert.Equal(@"rclone copy C:\Docs nas:docs -v --use-json-log --stats 1s --modify-window 1s --transfers 1", RcloneCommandLine.Format(Job()));
     }
 
     [Fact]
@@ -104,7 +104,7 @@ public class RcloneCommandLineTests
     {
         var job = new SyncRequest { Source = @"C:\Mes documents", Destination = "nas:mes docs" };
 
-        Assert.Equal(@"rclone copy ""C:\Mes documents"" ""nas:mes docs"" -v --use-json-log --stats 1s --modify-window 1s --transfers 4", RcloneCommandLine.Format(job));
+        Assert.Equal(@"rclone copy ""C:\Mes documents"" ""nas:mes docs"" -v --use-json-log --stats 1s --modify-window 1s --transfers 1", RcloneCommandLine.Format(job));
     }
 
     [Theory]

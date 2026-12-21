@@ -19,7 +19,7 @@ public class JobDefinition
     public DeletionMode Deletion { get; set; } = DeletionMode.Delete;
     /// <summary>Where replaced/deleted files go when <see cref="Deletion"/> is MoveToBackupDir.</summary>
     public string BackupDir { get; set; } = "";
-    public int Transfers { get; set; } = 4;
+    public int Transfers { get; set; } = SyncRequest.DefaultTransfers;
     public string BwLimit { get; set; } = "";
 
     /// <summary>rclone filter rules, one per item (e.g. "*.jpg", "/tmp/**").</summary>

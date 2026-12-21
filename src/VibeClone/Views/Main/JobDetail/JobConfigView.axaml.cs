@@ -107,7 +107,7 @@ public partial class JobConfigView : UserControl
         def.Compare = JobForm.IndexToCompare(cboCompare.SelectedIndex);
         def.Deletion = JobForm.IndexToDeletion(cboDeletion.SelectedIndex);
         def.BackupDir = JobForm.TextToPath(txtBackupDir.Text);
-        def.Transfers = (int)(numTransfers.Value ?? 4);
+        def.Transfers = (int)(numTransfers.Value ?? SyncRequest.DefaultTransfers);
         def.BwLimit = txtBwLimit.Text ?? "";
         def.Include.Clear();
         def.Include.AddRange(JobForm.TextToRules(txtInclude.Text));

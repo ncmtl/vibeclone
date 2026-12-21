@@ -20,7 +20,7 @@ public class JobDefinitionTests
         Assert.Equal(SyncMode.Copy, job.Mode);
         Assert.Equal(CompareMode.SizeAndDate, job.Compare);
         Assert.Equal(DeletionMode.Delete, job.Deletion);
-        Assert.Equal(4, job.Transfers);
+        Assert.Equal(1, job.Transfers);
         Assert.Empty(job.Include);
         Assert.Empty(job.Exclude);
         Assert.True(job.ExcludeSystem);

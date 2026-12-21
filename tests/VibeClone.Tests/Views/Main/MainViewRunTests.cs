@@ -100,7 +100,7 @@ public sealed class MainViewRunTests : MainViewTestBase
 
         Assert.Equal(25, ListedJobs[0].RunState.Progress);
         Assert.Equal("25 %", InDetail<TextBlock>("lblProgressPercent").Text);
-        Assert.Contains("4 transferts", InDetail<TextBlock>("lblProgressStats").Text);
+        Assert.Contains("1 transfert ·", InDetail<TextBlock>("lblProgressStats").Text);
         // The log box was refreshed just before (start of the run): the line comes at the end of the wait
         await Task.Delay(JobRunsView.LogRefreshInterval * 2, TestContext.Current.CancellationToken);
         Dispatcher.UIThread.RunJobs();

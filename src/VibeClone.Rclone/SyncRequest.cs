@@ -23,7 +23,13 @@ public sealed record SyncRequest
     /// <summary>Where replaced/deleted files go when <see cref="Deletion"/> is MoveToBackupDir.</summary>
     public string BackupDir { get; init; } = "";
 
-    public int Transfers { get; init; } = 4;
+    /// <summary>
+    /// Files copied at the same time ("--transfers"). One by default: towards a disk or a NAS, several at once compete
+    /// for the same drive and rarely go faster.
+    /// </summary>
+    public const int DefaultTransfers = 1;
+
+    public int Transfers { get; init; } = DefaultTransfers;
     public string BwLimit { get; init; } = "";
 
     /// <summary>rclone filter rules, one per item (e.g. "*.jpg", "/tmp/**").</summary>

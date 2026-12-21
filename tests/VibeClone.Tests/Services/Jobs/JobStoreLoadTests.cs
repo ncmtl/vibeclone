@@ -188,7 +188,7 @@ public sealed class JobStoreLoadTests : JobStoreTestBase
 
         Assert.Equal("Minimal", job.Definition.Name);
         Assert.Equal(SyncMode.Copy, job.Definition.Mode);
-        Assert.Equal(4, job.Definition.Transfers);
+        Assert.Equal(1, job.Definition.Transfers);
         Assert.True(job.Definition.ExcludeSystem);
         Assert.NotEqual(Guid.Empty, job.Definition.Id);
         Assert.Empty(job.RunState.History);
